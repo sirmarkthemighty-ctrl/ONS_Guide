@@ -4,6 +4,7 @@ const { useState, useEffect, useMemo, useRef } = React;
 const Search = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>);
 const LayoutGrid = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>);
 const TableIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="4" width="18" height="16" rx="1.5"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="14.5" x2="21" y2="14.5"></line><line x1="9.5" y1="9" x2="9.5" y2="20"></line></svg>);
+const DownloadIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>);
 const ListIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>);
 const SortIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="15" y1="18" x2="15" y2="6"></line><polyline points="11 10 15 6 19 10"></polyline><line x1="9" y1="6" x2="9" y2="18"></line><polyline points="5 14 9 18 13 14"></polyline></svg>);
 const ActivityIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>);
@@ -1597,6 +1598,14 @@ const ENTERAL_FORMULAS = [
 // --- Update Changelog Data ---
 const changelogData = [
   {
+    version: "v1.8.0",
+    date: "December 2, 2026",
+    features: [
+      "Export PNG: select one or more products (the selection bar at the bottom) and save them as one image with photo, serving, protein per 1,000 kcal, P:C:F, sources, osmolality, electrolytes, Thai FDA record and notes, in the current language."
+    ],
+    improvements: []
+  },
+  {
     version: "v1.7.1",
     date: "November 9, 2026",
     features: [],
@@ -1688,6 +1697,12 @@ const changelogData = [
 ];
 
 const CHANGELOG_TH = {
+  "v1.8.0": {
+    features: [
+      "ส่งออกเป็น PNG: เลือกผลิตภัณฑ์ตั้งแต่หนึ่งรายการ (แถบด้านล่าง) แล้วบันทึกเป็นภาพเดียว มีภาพผลิตภัณฑ์ ปริมาณต่อมื้อ โปรตีนต่อ 1,000 kcal, P:C:F, แหล่งโปรตีนและไขมัน ออสโมลาลิตี เกลือแร่ ทะเบียน อย. และหมายเหตุ ตามภาษาที่ใช้อยู่"
+    ],
+    improvements: []
+  },
   "v1.7.1": {
     features: [],
     improvements: [
@@ -1818,6 +1833,13 @@ const translations = {
     gridView: 'Grid view',
     listView: 'List view',
     tableView: 'Table view',
+    exportPng: 'Export PNG',
+    exportPngTitle: 'Download the selected products as a PNG image',
+    exportPngDone: 'PNG saved',
+    exportPngFail: 'Could not create the PNG image',
+    exportHeading: 'Adult Enteral Formula Guide: selected products',
+    exportPer: 'Values per 1,000 kcal; protein supplements per scoop, sachet or tablet',
+    exportRecord: 'Registration',
     perKcal: 'per 1,000 kcal',
     sortLabel: 'Sort By',
     
@@ -2099,6 +2121,13 @@ const translations = {
     gridView: 'มุมมองการ์ด',
     listView: 'มุมมองรายการ',
     tableView: 'มุมมองตาราง',
+    exportPng: 'ส่งออกเป็น PNG',
+    exportPngTitle: 'ดาวน์โหลดผลิตภัณฑ์ที่เลือกเป็นรูปภาพ PNG',
+    exportPngDone: 'บันทึกรูป PNG แล้ว',
+    exportPngFail: 'สร้างรูป PNG ไม่สำเร็จ',
+    exportHeading: 'คู่มืออาหารทางการแพทย์สำหรับผู้ใหญ่: ผลิตภัณฑ์ที่เลือก',
+    exportPer: 'ค่าต่อ 1,000 kcal; โปรตีนเสริมเป็นต่อช้อน ซอง หรือเม็ด',
+    exportRecord: 'ทะเบียน',
     perKcal: 'ต่อ 1,000 kcal',
     sortLabel: 'เรียงตาม',
 
@@ -3721,6 +3750,183 @@ const FormulaDetailModal = ({ formula, t, onClose, isCompared, onToggleCompare }
 // =====================================================================
 // Component: Formula Comparison Modal (Side-by-side)
 // =====================================================================
+// --- PNG export of the selected products (canvas, no library; always light colours) ---
+const loadExportImage = (src) => new Promise((resolve) => {
+  if (!src) return resolve(null);
+  const im = new Image();
+  im.onload = () => resolve(im);
+  im.onerror = () => resolve(null);
+  im.src = src;
+});
+
+const wrapExportText = (ctx, text, maxW) => {
+  const str = String(text ?? '');
+  const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? Array.from(new Intl.Segmenter('th', { granularity: 'word' }).segment(str), (x) => x.segment) : str.split(/(\s+)/);
+  const lines = [];
+  let line = '';
+  const push = () => { if (line.trim()) lines.push(line.trim()); line = ''; };
+  for (const piece of seg) {
+    if (ctx.measureText(line + piece).width <= maxW || /^[)\]}.,;:%!?]+$/.test(piece)) { line += piece; continue; } // closing punctuation never starts a line
+    push();
+    if (ctx.measureText(piece).width <= maxW) { line = piece.trimStart(); continue; }
+    for (const ch of piece) { // one long word: break by character
+      if (ctx.measureText(line + ch).width > maxW) push();
+      line += ch;
+    }
+  }
+  push();
+  return lines.length ? lines : [''];
+};
+
+async function exportSelectionToPng(list, lang, t) {
+  if (!list || !list.length) return;
+  const isTh = lang === 'th';
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const images = window.PRODUCT_IMAGES || {};
+  const photos = await Promise.all(list.map((m) => loadExportImage(images[m.id])));
+
+  const FONT = '"IBM Plex Sans", "IBM Plex Sans Thai", "Segoe UI", Tahoma, sans-serif';
+  const dpr = 2, pad = 28, labelW = 150, colW = list.length === 1 ? 420 : 300, cellPad = 12, lh = 17;
+  const W = pad * 2 + labelW + colW * list.length;
+  const measure = document.createElement('canvas').getContext('2d');
+  const font = (px, weight = 500) => weight + ' ' + px + 'px ' + FONT;
+
+  const catLabel = (m) => t['cat' + m.category.replace(/(^|_)([a-z])/g, (x, u, c) => c.toUpperCase())] || m.category;
+  const unit = (m) => (m.isProteinSupp ? (isTh ? 'ต่อช้อน/ซอง/เม็ด' : 'per scoop/sachet/tablet') : '/1,000 kcal');
+  const regText = (m) => {
+    const out = [regSource(m, 'th', t).text];
+    const uk = FORMULA_REG_DATA[m.id] && FORMULA_REG_DATA[m.id].uk;
+    if (uk) out.push('UK: ' + (isTh ? t.thRegOpts[uk[0]] : t.thRegOpts[uk[0]]) + ' (NHS dm+d)');
+    return out.join('\n');
+  };
+
+  // rows: [label, per-product cell builder -> { text, color, weight, size, bar }]
+  const rows = [
+    [t.caloricDist, (m) => ({ text: m.pcfRatio ? 'P ' + m.pcfRatio[0] + '% : C ' + m.pcfRatio[1] + '% : F ' + m.pcfRatio[2] + '%' : 'P:C:F NA', weight: 700, bar: m.pcfRatio || 'na' })],
+    [t.compProteinKcal, (m) => ({ text: (m.proteinPer1000Kcal ?? 'NA') + ' g', color: '#be123c', weight: 800, size: 15 })],
+    [t.compEnergyDensity, (m) => ({ text: kcalText(m.servingKcal) + ' (' + m.servingProtein + ' g protein)\n' + m.servingDesc, weight: 600 })],
+    [t.compProteinSource, (m) => ({ text: m.proteinSource, weight: 600 })],
+    [t.compFatSource, (m) => ({ text: m.fatSource })],
+    [t.compFiber, (m) => ({ text: m.hasFiber ? m.fiberDetails : (isTh ? 'ไม่มี' : 'None'), color: m.hasFiber ? '#047857' : '#94a3b8', weight: 600 })],
+    [t.compOsmolality, (m) => ({ text: getOsmolalityBadge(m.osmolality).label + (m.dilution ? ' (' + m.dilution + ')' : ''), weight: 700 })],
+    [t.compElectrolytes, (m) => ({ text: 'Na ' + (m.na ?? 'NA') + ' mg\nK ' + (m.k ?? 'NA') + ' mg\nP ' + (m.p ?? 'NA') + ' mg\n' + unit(m), weight: 600 })],
+    [t.exportRecord, (m) => ({ text: regText(m), size: 11 })],
+    [t.clinicalIndications, (m) => ({ text: isTh ? m.notes.th : m.notes.en, size: 11, color: '#475569' })],
+  ];
+
+  // pass 1: wrap text and compute row heights
+  const headH = 118;
+  const laid = rows.map(([label, build]) => {
+    const cells = list.map((m) => {
+      const c = build(m);
+      const size = c.size || 12;
+      measure.font = font(size, c.weight || 500);
+      const lines = String(c.text).split('\n').flatMap((p) => wrapExportText(measure, p, colW - cellPad * 2));
+      return { ...c, size, lines };
+    });
+    measure.font = font(11, 800);
+    const labelLines = wrapExportText(measure, label, labelW - cellPad * 2);
+    const body = Math.max(...cells.map((c) => c.lines.length * Math.round(c.size * 1.4) + (c.bar ? 14 : 0)), labelLines.length * 15);
+    return { labelLines, cells, h: body + cellPad * 2 };
+  });
+  const titleH = 64, footH = 74;
+  const H = pad + titleH + headH + laid.reduce((a, r) => a + r.h, 0) + footH + pad;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, W, H);
+
+  // title
+  ctx.fillStyle = '#0f172a'; ctx.font = font(18, 800);
+  ctx.fillText(t.exportHeading, pad, pad);
+  ctx.fillStyle = '#64748b'; ctx.font = font(11, 500);
+  ctx.fillText(t.exportPer, pad, pad + 28);
+
+  const top = pad + titleH;
+  const left = pad;
+  const tableW = labelW + colW * list.length;
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1;
+  ctx.fillRect(left, top, tableW, headH + laid.reduce((a, r) => a + r.h, 0));
+  ctx.strokeRect(left, top, tableW, headH + laid.reduce((a, r) => a + r.h, 0));
+
+  // header row: photo, name, company, category
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(left, top, labelW, headH);
+  list.forEach((m, i) => {
+    const x = left + labelW + colW * i;
+    ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + headH + laid.reduce((a, r) => a + r.h, 0)); ctx.stroke();
+    const ph = photos[i];
+    if (ph) {
+      const box = 84, k = Math.min(box / ph.width, box / ph.height);
+      ctx.drawImage(ph, x + cellPad + (box - ph.width * k) / 2, top + cellPad + (box - ph.height * k) / 2, ph.width * k, ph.height * k);
+    } else {
+      ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 3]); ctx.strokeRect(x + cellPad, top + cellPad, 84, 84); ctx.setLineDash([]);
+      ctx.fillStyle = '#94a3b8'; ctx.font = font(12, 700); ctx.fillText('N/A', x + cellPad + 30, top + cellPad + 34);
+    }
+    const tx = x + cellPad + 84 + 10, tw = colW - cellPad * 2 - 84 - 10;
+    ctx.font = font(14, 800); ctx.fillStyle = '#0f172a';
+    let y = top + cellPad;
+    for (const ln of wrapExportText(ctx, m.name, tw).slice(0, 3)) { ctx.fillText(ln, tx, y); y += 19; }
+    ctx.font = font(10, 700); ctx.fillStyle = '#64748b';
+    for (const ln of wrapExportText(ctx, String(m.company).toUpperCase(), tw).slice(0, 2)) { ctx.fillText(ln, tx, y + 2); y += 14; }
+    ctx.font = font(10, 600); ctx.fillStyle = '#4f46e5';
+    for (const ln of wrapExportText(ctx, catLabel(m), tw).slice(0, 2)) { ctx.fillText(ln, tx, y + 4); y += 14; }
+  });
+
+  // body rows
+  let y = top + headH;
+  laid.forEach((r, ri) => {
+    ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + tableW, y); ctx.stroke();
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(left, y, labelW, r.h);
+    ctx.fillStyle = '#475569'; ctx.font = font(11, 800);
+    r.labelLines.forEach((ln, i) => ctx.fillText(ln, left + cellPad, y + cellPad + i * 15));
+    r.cells.forEach((c, i) => {
+      const x = left + labelW + colW * i + cellPad;
+      ctx.font = font(c.size, c.weight || 500); ctx.fillStyle = c.color || '#1e293b';
+      const step = Math.round(c.size * 1.4);
+      c.lines.forEach((ln, j) => ctx.fillText(ln, x, y + cellPad + j * step));
+      if (c.bar) {
+        const by = y + cellPad + c.lines.length * step + 2, bw = 150;
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(x, by, bw, 7);
+        if (c.bar !== 'na') {
+          let bx = x;
+          [['#f43f5e', c.bar[0]], ['#fbbf24', c.bar[1]], ['#0ea5e9', c.bar[2]]].forEach(([col, pct]) => { ctx.fillStyle = col; ctx.fillRect(bx, by, bw * pct / 100, 7); bx += bw * pct / 100; });
+        }
+      }
+    });
+    y += r.h;
+  });
+
+  // footer
+  ctx.fillStyle = '#64748b'; ctx.font = font(10, 500);
+  const foot = (isTh
+    ? 'ที่มา: องค์ประกอบและภาพจากตาราง PMK (update 3/2024) ทะเบียนจาก อย. (ค้น 19 ต.ค. 2569) และ NHS dm+d สำหรับบุคลากรทางการแพทย์ ใช้ร่วมกับฉลากผลิตภัณฑ์และวิจารณญาณทางคลินิก'
+    : 'Source: composition and photos from the PMK table (update 3/2024); registration from Thai FDA (searched 19 Oct 2026) and NHS dm+d. For healthcare professionals; use with the product label and clinical judgement.');
+  wrapExportText(ctx, foot, W - pad * 2).forEach((ln, i) => ctx.fillText(ln, pad, y + 14 + i * 14));
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('Adult Enteral Formula Guide ' + APP_VERSION + ' · ' + t.doctorCredit + ' · sirmarkthemighty-ctrl.github.io/ONS_Guide', pad, y + 14 + 3 * 14 + 4);
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('no image');
+  const filename = 'ons-' + list.map((m) => m.id).join('-').slice(0, 80) + '.png';
+  // Inside the claude.ai artifact viewer a plain download link is blocked: the viewer saves through its
+  // "downloads" capability (the user confirms a save prompt). Anywhere else it is an ordinary browser download.
+  let DL = null;
+  try { if (window.claude && typeof window.claude.use === 'function') DL = await window.claude.use('downloads'); } catch (e) { DL = null; }
+  if (DL) {
+    try { await DL.save({ filename, data: blob }); return 'saved'; }
+    catch (err) { if (err && (err.code === 'declined' || err.code === 'rate_limited')) return 'cancelled'; throw err; }
+  }
+  const a = document.createElement('a');
+  a.download = filename;
+  a.href = URL.createObjectURL(blob);
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return 'saved';
+}
+
 const CompareModal = ({ list, t, onClose, onRemove, countries = ['th'], showHolder = true }) => {
   if (!list || list.length === 0) return null;
 
@@ -5305,29 +5511,39 @@ function App() {
         {/* Floating Compare Banner (sticky at bottom when items selected) */}
         {compareList.length > 0 && (
           <div className="fixed bottom-0 left-0 right-0 p-3 z-40 flex justify-center animate-in slide-in-from-bottom-5 print:hidden">
-            <div className="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-between gap-4 w-full max-w-3xl border border-slate-700">
-              <div className="flex items-center gap-2 min-w-0">
+            <div className="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-x-4 gap-y-2 w-full max-w-3xl border border-slate-700" data-select-bar>
+              <div className="flex items-center gap-2 min-w-0 basis-full sm:basis-0 sm:flex-1">
                 <span className="bg-emerald-500 text-white text-xs font-black rounded-full w-5 h-5 flex items-center justify-center shrink-0">
                   {compareList.length}
                 </span>
                 <span className="font-extrabold text-xs sm:text-sm whitespace-nowrap">Selected:</span>
-                <span className="text-xs text-slate-300 truncate">
+                <span className="text-xs text-slate-300 break-words min-w-0">
                   {compareList.map(m => m.name).join(', ')}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 w-full sm:w-auto sm:shrink-0">
+                <button
+                  onClick={() => exportSelectionToPng(compareList, lang, t).then((r) => { if (r === 'saved') showToast(t.exportPngDone); }).catch(() => showToast(t.exportPngFail))}
+                  data-export-png
+                  title={t.exportPngTitle}
+                  aria-label={t.exportPngTitle}
+                  className="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                >
+                  <DownloadIcon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{t.exportPng}</span>
+                </button>
                 <button
                   onClick={() => setIsCompareOpen(true)}
                   data-open-compare
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer flex-1 sm:flex-none min-w-0"
                 >
                   <CompareIcon className="w-4 h-4" />
                   {t.btnCompare}
                 </button>
                 <button
                   onClick={() => setCompareList([])}
-                  className="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold transition-colors"
+                  className="text-slate-400 hover:text-white px-2 py-1 text-xs font-bold transition-colors whitespace-nowrap shrink-0"
                 >
                   {t.clearAll}
                 </button>

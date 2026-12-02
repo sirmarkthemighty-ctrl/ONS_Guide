@@ -243,6 +243,40 @@ async function main() {
     if (compareBarCount !== '3') throw new Error(`Expected 3 selected formulas in bottom floating bar, found "${compareBarCount}"`);
     console.log(`✓ Selected 3 multiple ONS formulas: floating compare bar displays ${compareBarCount} selected`);
 
+    // Export PNG of the selection: a real, non-trivial PNG whose width grows with the number of products
+    const png = await evalJs(`(async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const got = [];
+      const origClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (this.download) { got.push({ name: this.download, href: this.href }); return; }
+        return origClick.apply(this, arguments);
+      };
+      document.querySelector('[data-export-png]').click();
+      for (let i = 0; i < 40 && !got.length; i++) await wait(150);
+      HTMLAnchorElement.prototype.click = origClick;
+      if (!got.length) return { error: 'no download' };
+      const blob = await (await fetch(got[0].href)).blob();
+      const bmp = await createImageBitmap(blob);
+      return { name: got[0].name, type: blob.type, size: blob.size, w: bmp.width, h: bmp.height };
+    })()`);
+    if (png.error || png.type !== 'image/png' || png.size < 30000 || png.w < 1000 || png.h < 800 || !/^ons-.*\.png$/.test(png.name)) throw new Error('PNG export failed: ' + JSON.stringify(png));
+    await evalJs(fs.readFileSync(path.join(__dirname, 'ui-audit.js'), 'utf8') + '; true');
+    await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 2, mobile: true });
+    await sleep(500);
+    const barPhone = await evalJs(`(() => {
+      const bar = document.querySelector('[data-select-bar]');
+      if (!window.__uiAudit) throw new Error('ui-audit.js not loaded');
+      const r = window.__uiAudit(bar);
+      const btns = [...bar.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+      return { n: btns.length, inside: btns.every(x => x.left >= 0 && x.right <= window.innerWidth), issues: (Array.isArray(r) ? r : []).length };
+    })()`);
+    await send('Emulation.clearDeviceMetricsOverride');
+    await sleep(300);
+    if (barPhone.n < 3 || !barPhone.inside || barPhone.issues) throw new Error('Selection bar broken at 375 px: ' + JSON.stringify(barPhone));
+    console.log('✓ Selection bar (save PNG, compare, clear) fits at 375 px with no overlapping text');
+    console.log(`✓ Export PNG saves the 3 selected products as one image (${png.w}x${png.h}, ${Math.round(png.size / 1024)} KB, ${png.name.slice(0, 40)}...)`);
+
     // Click the compare button to open CompareModal
     await evalJs('document.querySelector("[data-open-compare]")?.click()');
     await sleep(500);
