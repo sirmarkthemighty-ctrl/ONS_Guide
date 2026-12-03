@@ -816,8 +816,8 @@ const ENTERAL_FORMULAS = [
     isProteinSupp: false,
     colorTone: 'teal',
     notes: {
-      en: "No Thai FDA record found (searched 19 Oct 2026). PMK: GI 34; MUFA 27% of energy; 250 mOsm/kg.",
-      th: "ไม่พบทะเบียน อย. (ค้นเมื่อ 19 ต.ค. 2569) PMK: GI 34; MUFA 27% ของพลังงาน; 250 mOsm/kg"
+      en: "Thai FDA: “Complete nutritional formula, vanilla flavor, for people who need to control blood sugar (Nutren Balance), medical food powder”. PMK: GI 34; MUFA 27% of energy; 250 mOsm/kg.",
+      th: "อย.: “อาหารสูตรครบถ้วนที่มีปริมาณสารอาหารเพียงพอและเหมาะสม กลิ่นวานิลลา สำหรับผู้ที่ต้องการควบคุมปริมาณน้ำตาล ตรา นิวเทรน บาลานซ์ (อาหารทางการแพทย์ชนิดผง)” PMK: GI 34; MUFA 27% ของพลังงาน; 250 mOsm/kg"
     }
   },
   {
@@ -1434,8 +1434,8 @@ const ENTERAL_FORMULAS = [
     wheyIsolatePercent: 29.1,
     colorTone: 'purple',
     notes: {
-      en: "No Thai FDA record found (searched 19 Oct 2026). PMK: whey protein isolate 29.1%; 7.0 g protein per 8.4 g scoop.",
-      th: "ไม่พบทะเบียน อย. (ค้นเมื่อ 19 ต.ค. 2569) PMK: เวย์โปรตีนไอโซเลต 29.1%; โปรตีน 7.0 ก. ต่อช้อน 8.4 ก."
+      en: "Thai FDA: “MA-PRO (whey protein isolate, fish hydrolyzed collagen and soy protein isolate dietary supplement product)”, licence holder Kovic Kate International (Thailand). Registered as a dietary supplement, not as a medical food. PMK: whey protein isolate 29.1%; 7.0 g protein per 8.4 g scoop.",
+      th: "อย.: “มา-โปร (ผลิตภัณฑ์เสริมอาหารเวย์โปรตีน ไอโซเลท, ฟิชไฮโดรไลซ์คอลลาเจน และซอย โปรตีน ไอโซเลท)” ผู้รับอนุญาต บริษัท โควิก เคทท์ อินเตอร์เนชั่นแนล (ประเทศไทย) จำกัด ขึ้นทะเบียนเป็นผลิตภัณฑ์เสริมอาหาร ไม่ใช่อาหารทางการแพทย์ PMK: เวย์โปรตีนไอโซเลต 29.1%; โปรตีน 7.0 ก. ต่อช้อน 8.4 ก."
     }
   },
   {
@@ -1598,6 +1598,17 @@ const ENTERAL_FORMULAS = [
 // --- Update Changelog Data ---
 const changelogData = [
   {
+    version: "v1.8.1",
+    date: "December 3, 2026",
+    features: [],
+    improvements: [
+      "Audit: all 12 UK dm+d records re-checked against the live NHS dm+d browser, unchanged. Thai FDA licence numbers re-checked in the register (see the reference list for the date).",
+      "The CKD not on dialysis preset now follows the Thai guideline first (Nephrology Society of Thailand 2022, section 10): protein 0.6 g/kg/day (was 0.55), 0.6–0.8 with diabetes, energy 25–35 kcal/kg; KDOQI 2020 is kept as the second source.",
+      "Two products that had no Thai FDA record in October now have one and link to it: Nutren Balance (10-3-10937-1-0212, Nestlé) and MA-PRO (10-1-04741-1-0792, Kovic Kate; registered as a dietary supplement). D-care and Novipro still have none.",
+      "Removed 16 unused text strings (including leftover grade names such as High and Very High protein)."
+    ]
+  },
+  {
     version: "v1.8.0",
     date: "December 2, 2026",
     features: [
@@ -1697,6 +1708,15 @@ const changelogData = [
 ];
 
 const CHANGELOG_TH = {
+  "v1.8.1": {
+    features: [],
+    improvements: [
+      "ตรวจสอบ: ตรวจทะเบียน NHS dm+d ของสหราชอาณาจักรทั้ง 12 รายการกับเว็บจริงอีกครั้ง ไม่มีการเปลี่ยนแปลง และตรวจเลขทะเบียน อย. ซ้ำ (วันที่อยู่ในรายการอ้างอิง)",
+      "ค่าตั้งต้นโรคไตเรื้อรังที่ยังไม่ล้างไต ใช้แนวทางไทยเป็นหลัก (สมาคมโรคไตแห่งประเทศไทย 2565 หมวด 10): โปรตีน 0.6 ก./กก./วัน (เดิม 0.55) 0.6–0.8 ถ้าเป็นเบาหวาน พลังงาน 25–35 kcal/กก. และคง KDOQI 2020 เป็นแหล่งที่สอง",
+      "ผลิตภัณฑ์ 2 รายการที่เดือนตุลาคมยังไม่พบทะเบียน อย. ตอนนี้พบและลิงก์ไปยังทะเบียนแล้ว: Nutren Balance (10-3-10937-1-0212 เนสท์เล่) และ MA-PRO (10-1-04741-1-0792 โควิก เคทท์ ขึ้นทะเบียนเป็นผลิตภัณฑ์เสริมอาหาร) ส่วน D-care และ Novipro ยังไม่พบ",
+      "ลบข้อความที่ไม่ได้ใช้ 16 รายการ (รวมชื่อระดับเดิม เช่น โปรตีนสูง และสูงมาก)"
+    ]
+  },
   "v1.8.0": {
     features: [
       "ส่งออกเป็น PNG: เลือกผลิตภัณฑ์ตั้งแต่หนึ่งรายการ (แถบด้านล่าง) แล้วบันทึกเป็นภาพเดียว มีภาพผลิตภัณฑ์ ปริมาณต่อมื้อ โปรตีนต่อ 1,000 kcal, P:C:F, แหล่งโปรตีนและไขมัน ออสโมลาลิตี เกลือแร่ ทะเบียน อย. และหมายเหตุ ตามภาษาที่ใช้อยู่"
@@ -1802,7 +1822,6 @@ const translations = {
     holderLabel: 'Licence Holder',
     holderToggleTitle: 'Show or hide the licence holder / marketing authorization line on cards',
     detailReg: 'Country Registration & Regulatory Status',
-    makerLabel: 'Manufacturer',
     unknown: 'Unknown',
     chipNone: 'None',
     legendReg: 'Registration & Regulatory Status by Country',
@@ -1812,7 +1831,6 @@ const translations = {
     legendCountries: 'TH = Thai FDA food register (อย., medical food serial numbers). UK = NHS Dictionary of medicines and devices (dm+d), which lists the enteral products prescribable on the NHS. US: medical foods have no FDA product register. EU: foods for special medical purposes are notified to each member state; there is no EU-wide public register. JP: only enteral products approved as medicines appear in the PMDA list, and none of these products was matched to one. US, EU and JP are therefore Unknown.',
     appTitle: 'Adult Enteral Formula Guide',
     appSubtitle: 'Clinical Oral Nutritional Supplements & Enteral Nutrition Decision Suite',
-    sourceCredit: 'Clinical Nutrition, Phramongkutklao Hospital (Update 3/2024)',
     doctorCredit: 'Made by Warodom Phaenthong, M.D.',
     disclaimer: 'For healthcare professionals. Clinical judgement and individualized patient assessment must guide medical nutrition therapy.',
     
@@ -1822,14 +1840,11 @@ const translations = {
     btnProteinBooster: 'Protein Booster',
     btnOsmolality: 'Osmolality Guide',
     btnCompare: 'Compare (up to 3)',
-    btnReferences: 'References',
     
     // Search & views
     searchPlaceholder: 'Search formulas, brands, companies, protein sources, fiber...',
-    searchPlaceholderShort: 'Search ONS...',
     filtersBtn: 'Filters',
     clearAll: 'Clear All',
-    totalFound: 'formulas found',
     gridView: 'Grid view',
     listView: 'List view',
     tableView: 'Table view',
@@ -1841,7 +1856,6 @@ const translations = {
     exportPer: 'Values per 1,000 kcal; protein supplements per scoop, sachet or tablet',
     exportRecord: 'Registration',
     perKcal: 'per 1,000 kcal',
-    sortLabel: 'Sort By',
     
     // Sort options
     sortNameAsc: 'Name (A - Z)',
@@ -1875,9 +1889,6 @@ const translations = {
     formLiquid: 'Liquid (Can/Bottle)',
     formSachet: 'Sachet',
     filterProteinDensity: 'Protein Density',
-    protStandard: 'Standard (<40g/1000kcal)',
-    protHigh: 'High (40-55g/1000kcal)',
-    protVeryHigh: 'Very High (>55g/1000kcal)',
     filterFiber: 'Fiber',
     fiberWith: 'With Fiber',
     fiberFree: 'Fiber Free',
@@ -1910,7 +1921,6 @@ const translations = {
     compareRemove: 'Remove',
     viewDetails: 'Full Details',
     close: 'Close',
-    selectMaxNotice: 'You can compare up to 3 formulas simultaneously.',
 
     // Calorie & Protein Guide Wizard
     wizardTitle: 'Calorie & Protein Requirements Guide & ONS Matcher',
@@ -1934,7 +1944,7 @@ const translations = {
     condICU: 'Critically ill, no indirect calorimetry (20–25 kcal/kg, 1.3 g/kg protein)',
     condSurgery: 'Major surgery (no weight-based target in the guideline)',
     condCancer: 'Cancer (25–30 kcal/kg, protein above 1.0 up to 1.5 g/kg)',
-    condCKDPre: 'CKD 3–5 not on dialysis (25–35 kcal/kg, 0.55–0.60 g/kg protein)',
+    condCKDPre: 'CKD 3–5 not on dialysis (25–35 kcal/kg, 0.6 g/kg protein)',
     condDialysis: 'CKD on hemodialysis or PD (25–35 kcal/kg, 1.0–1.2 g/kg protein)',
     condHepatic: 'Cirrhosis with malnutrition (30–35 kcal/kg, 1.5 g/kg protein)',
     condGI: 'Malabsorption / persistent diarrhea (no weight-based target in the guideline)',
@@ -1947,7 +1957,7 @@ const translations = {
       icu: 'ESPEN ICU 2023: measure energy expenditure by indirect calorimetry; without it, simple weight-based equations (20–25 kcal/kg/day) may be preferred. Protein 1.3 g/kg/day delivered progressively.',
       surgery: 'ESPEN surgery 2021 (practical) gives no weight-based energy or protein target. It recommends a formula enriched with arginine, omega-3 fatty acids and ribonucleotides for malnourished patients having major cancer surgery.',
       cancer: 'ESPEN cancer 2021 (practical): energy generally 25–30 kcal/kg/day (B2-1); protein above 1 g/kg/day and, if possible, up to 1.5 g/kg/day (B2-2).',
-      ckd_pre: 'KDOQI 2020: energy 25–35 kcal/kg/day (3.1.1); protein 0.55–0.60 g/kg/day, or 0.28–0.43 g/kg/day with keto acid analogs (3.0.1); 0.6–0.8 g/kg/day if the patient has diabetes (3.0.2).',
+      ckd_pre: 'Nephrology Society of Thailand 2022 (CKD before renal replacement, section 10): energy about 25–35 kcal/kg/day (10.2); stage 3a–5 without diabetes protein 0.6 g/kg/day (10.3.1), or under 0.4 g/kg/day with keto acid analogs; with diabetes 0.6–0.8 g/kg/day (10.3.2). KDOQI 2020 agrees (25–35 kcal/kg; 0.55–0.60 g/kg).',
       dialysis: 'KDOQI 2020: energy 25–35 kcal/kg/day (3.1.1); protein 1.0–1.2 g/kg/day on hemodialysis or peritoneal dialysis (3.0.3, 3.0.4).',
       hepatic: 'ESPEN liver 2020 (practical): cirrhosis with malnutrition 30–35 kcal/kg/day and 1.5 g protein/kg/day (rec. 57); do not restrict protein in hepatic encephalopathy (rec. 54); oral BCAA 0.25 g/kg/day if protein-intolerant (rec. 59).',
       gi: 'No weight-based target in the cited guidelines. ASPEN/SCCM 2016 (E4b): consider a small peptide formula for persistent diarrhea with suspected malabsorption or no response to fiber.',
@@ -1967,7 +1977,6 @@ const translations = {
     proteinGap: 'Protein Gap Remaining',
     proteinSurplus: 'Protein Target Fully Met',
     addProteinSuppRec: 'Recommendation: Add Modular Whey Protein',
-    feedingScheduleTitle: 'Suggested Feeding Regimen',
 
     // Nitrogen Balance Calculator
     nbTitle: 'Nitrogen Balance Calculator',
@@ -1983,7 +1992,6 @@ const translations = {
     nbInsensibleNote: 'The 4 g covers non-urea urinary, fecal and skin nitrogen in the classic equation (Blackburn 1977).',
     nbExtraLosses: 'Other measured nitrogen losses (optional)',
     nbExtraNote: 'Enter only losses you have measured or estimated yourself (e.g. fistula, drain or dialysate nitrogen). The app adds no default amounts.',
-    nbCalcButton: 'Calculate Nitrogen Balance',
     nbResultTitle: 'Nitrogen Balance Result',
     nbIn: 'Nitrogen Intake (Nin)',
     nbOut: 'Nitrogen Output (Nout)',
@@ -2016,14 +2024,11 @@ const translations = {
     compFiber: 'Dietary Fiber',
     compOsmolality: 'Osmolality (mOsm/kg)',
     compElectrolytes: 'Electrolytes (Na / K / P)',
-    compVitamins: 'Vitamins (Vit A / Vit C)',
 
     // Toast
     toastAddedCompare: 'Added to comparison list',
     toastRemovedCompare: 'Removed from comparison list',
     toastMaxCompare: 'Maximum 3 formulas can be compared at once',
-    toastCopied: 'Copied to clipboard',
-    printSheet: 'Print Nutrition Sheet',
 
     // Changelog & Legend UI
     changelogTitle: 'Update Changelog',
@@ -2039,7 +2044,6 @@ const translations = {
     countShowing: 'Showing',
     countOf: 'of',
     countFormulas: 'formulas',
-    searchClose: 'Close search',
     noFormulasFound: 'No formulas found matching your criteria',
     clearFiltersToSeeAll: 'Clear your search or filters to see all 48 formulas',
     legendCat: 'Clinical Formula Categories',
@@ -2062,7 +2066,8 @@ const translations = {
       espen_surgery: 'Surgery preset: no weight-based target; immune-enhanced formula for malnourished patients having major cancer surgery.',
       espen_liver: 'Cirrhosis preset: 30–35 kcal/kg and 1.5 g/kg protein when malnourished; no protein restriction in encephalopathy; BCAA 0.25 g/kg if protein-intolerant.',
       aspen_crit: 'Diarrhea and gastric residual volume advice; peptide formula for persistent diarrhea; soluble fiber mechanism; nitrogen balance of limited value in the ICU.',
-      kdoqi: 'CKD presets: energy 25–35 kcal/kg; protein 0.55–0.60 g/kg not on dialysis (0.6–0.8 with diabetes) and 1.0–1.2 g/kg on dialysis.',
+      nst_ckd: 'Thai guideline for CKD not on dialysis: energy 25–35 kcal/kg; protein 0.6 g/kg (0.6–0.8 with diabetes; under 0.4 with keto acid analogs).',
+      kdoqi: 'CKD on dialysis (energy 25–35 kcal/kg; protein 1.0–1.2 g/kg) and a second source for CKD not on dialysis.',
       ada: 'Diabetes preset: no ideal macronutrient split; protein as for the general public (typically 0.8–1.5 g/kg).',
       blackburn: 'Nitrogen balance equation: protein ÷ 6.25 − (24-h urine urea nitrogen + 4 g).'
     },
@@ -2090,7 +2095,6 @@ const translations = {
     holderLabel: 'ผู้ถือทะเบียน',
     holderToggleTitle: 'แสดงหรือซ่อนแถบผู้ถือทะเบียน/ตัวแทนจำหน่ายบนการ์ด',
     detailReg: 'การขึ้นทะเบียนและสถานะ อย. รายประเทศ',
-    makerLabel: 'ผู้ผลิต',
     unknown: 'ไม่มีข้อมูล',
     chipNone: 'ไม่เลือก',
     legendReg: 'การขึ้นทะเบียนและสถานะ อย. รายประเทศ',
@@ -2100,7 +2104,6 @@ const translations = {
     legendCountries: 'TH = ทะเบียนอาหาร อย. (เลขสารบบอาหารทางการแพทย์) UK = NHS dm+d ซึ่งรวบรวมอาหารทางการแพทย์ที่สั่งจ่ายได้ใน NHS สหรัฐฯ: อาหารทางการแพทย์ไม่มีทะเบียนผลิตภัณฑ์กับ US FDA สหภาพยุโรป: อาหารทางการแพทย์ (FSMP) แจ้งแยกรายประเทศสมาชิก ไม่มีทะเบียนกลาง ญี่ปุ่น: ทะเบียน PMDA มีเฉพาะอาหารทางสายที่อนุมัติเป็นยา และไม่พบรายการที่ตรงกับผลิตภัณฑ์เหล่านี้ จึงแสดงเป็น ไม่ทราบ',
     appTitle: 'คู่มืออาหารทางการแพทย์สำหรับผู้ใหญ่',
     appSubtitle: 'ระบบช่วยตัดสินใจและคำนวณสูตรอาหารทางการแพทย์ (Enteral & Oral Nutritional Supplements)',
-    sourceCredit: 'กลุ่มงานโภชนาการคลินิก โรงพยาบาลพระมงกุฎเกล้า (ปรับปรุง มีนาคม 2567)',
     doctorCredit: 'Made by Warodom Phaenthong, M.D.',
     disclaimer: 'สำหรับบุคลากรทางการแพทย์ การเลือกสูตรอาหารต้องพิจารณาตามสภาวะทางคลินิกและการทำงานของอวัยวะของผู้ป่วยแต่ละราย',
 
@@ -2110,14 +2113,11 @@ const translations = {
     btnProteinBooster: 'คำนวณเสริมโปรตีน',
     btnOsmolality: 'คู่มือความเข้มข้น & ท้องเสีย',
     btnCompare: 'เปรียบเทียบสูตร (สูงสุด 3)',
-    btnReferences: 'ข้อมูลอ้างอิง',
 
     // Search & views
     searchPlaceholder: 'ค้นหาชื่อสูตรอาหาร, บริษัท, ชนิดโปรตีน, ใยอาหาร, โรค...',
-    searchPlaceholderShort: 'ค้นหาสูตรอาหาร...',
     filtersBtn: 'ตัวกรอง',
     clearAll: 'ล้างตัวกรอง',
-    totalFound: 'สูตรที่พบ',
     gridView: 'มุมมองการ์ด',
     listView: 'มุมมองรายการ',
     tableView: 'มุมมองตาราง',
@@ -2129,7 +2129,6 @@ const translations = {
     exportPer: 'ค่าต่อ 1,000 kcal; โปรตีนเสริมเป็นต่อช้อน ซอง หรือเม็ด',
     exportRecord: 'ทะเบียน',
     perKcal: 'ต่อ 1,000 kcal',
-    sortLabel: 'เรียงตาม',
 
     // Sort options
     sortNameAsc: 'ชื่อสูตร (A - Z)',
@@ -2163,9 +2162,6 @@ const translations = {
     formLiquid: 'ชนิดน้ำพร้อมดื่ม (กระป๋อง/ขวด/กล่อง)',
     formSachet: 'ชนิดซอง',
     filterProteinDensity: 'ความหนาแน่นโปรตีน',
-    protStandard: 'มาตรฐาน (<40 ก./1000 kcal)',
-    protHigh: 'โปรตีนสูง (40-55 ก./1000 kcal)',
-    protVeryHigh: 'โปรตีนสูงพิเศษ (>55 ก./1000 kcal)',
     filterFiber: 'ใยอาหาร',
     fiberWith: 'มีใยอาหาร',
     fiberFree: 'ไม่มีใยอาหาร',
@@ -2198,7 +2194,6 @@ const translations = {
     compareRemove: 'ยกเลิก',
     viewDetails: 'ดูรายละเอียดเชิงลึก',
     close: 'ปิด',
-    selectMaxNotice: 'สามารถเลือกเปรียบเทียบได้สูงสุด 3 สูตรพร้อมกัน',
 
     // Calorie & Protein Guide Wizard
     wizardTitle: 'คู่มือคำนวณพลังงาน โปรตีน & ตัวช่วยเลือกสูตร ONS',
@@ -2222,7 +2217,7 @@ const translations = {
     condICU: 'ผู้ป่วยวิกฤต ไม่มี indirect calorimetry (20–25 kcal/kg, โปรตีน 1.3 g/kg)',
     condSurgery: 'ผ่าตัดใหญ่ (แนวทางไม่ได้ระบุเป้าตามน้ำหนัก)',
     condCancer: 'โรคมะเร็ง (25–30 kcal/kg, โปรตีนมากกว่า 1.0 ถึง 1.5 g/kg)',
-    condCKDPre: 'โรคไตเรื้อรังระยะ 3–5 ยังไม่ล้างไต (25–35 kcal/kg, โปรตีน 0.55–0.60 g/kg)',
+    condCKDPre: 'โรคไตเรื้อรังระยะ 3–5 ยังไม่ล้างไต (25–35 kcal/kg, โปรตีน 0.6 g/kg)',
     condDialysis: 'โรคไตที่ฟอกเลือดหรือล้างไตทางช่องท้อง (25–35 kcal/kg, โปรตีน 1.0–1.2 g/kg)',
     condHepatic: 'ตับแข็งร่วมกับภาวะขาดสารอาหาร (30–35 kcal/kg, โปรตีน 1.5 g/kg)',
     condGI: 'การดูดซึมผิดปกติ / ท้องเสียต่อเนื่อง (แนวทางไม่ได้ระบุเป้าตามน้ำหนัก)',
@@ -2235,7 +2230,7 @@ const translations = {
       icu: 'ESPEN ICU 2023: วัดพลังงานด้วย indirect calorimetry; ถ้าไม่มี อาจใช้สมการตามน้ำหนัก 20–25 kcal/กก./วัน โปรตีน 1.3 ก./กก./วัน โดยค่อยๆ เพิ่ม',
       surgery: 'ESPEN surgery 2021 (practical) ไม่ได้ระบุเป้าพลังงานหรือโปรตีนตามน้ำหนัก แนะนำสูตรที่เสริม arginine, omega-3 และ ribonucleotides ในผู้ป่วยขาดสารอาหารที่ผ่าตัดมะเร็งใหญ่',
       cancer: 'ESPEN cancer 2021 (practical): พลังงานโดยทั่วไป 25–30 kcal/กก./วัน (B2-1); โปรตีนมากกว่า 1 ก./กก./วัน และถ้าทำได้ถึง 1.5 ก./กก./วัน (B2-2)',
-      ckd_pre: 'KDOQI 2020: พลังงาน 25–35 kcal/กก./วัน (3.1.1); โปรตีน 0.55–0.60 ก./กก./วัน หรือ 0.28–0.43 ก./กก./วัน ร่วมกับ keto acid analogs (3.0.1); 0.6–0.8 ก./กก./วัน ถ้าเป็นเบาหวาน (3.0.2)',
+      ckd_pre: 'สมาคมโรคไตแห่งประเทศไทย 2565 (ก่อนบำบัดทดแทนไต หมวด 10): พลังงานประมาณ 25–35 kcal/กก./วัน (10.2); ระยะ 3a–5 ที่ไม่เป็นเบาหวาน โปรตีน 0.6 ก./กก./วัน (10.3.1) หรือน้อยกว่า 0.4 ก./กก./วัน ร่วมกับ keto acid analogs; ถ้าเป็นเบาหวาน 0.6–0.8 ก./กก./วัน (10.3.2) KDOQI 2020 สอดคล้องกัน (25–35 kcal/กก.; 0.55–0.60 ก./กก.)',
       dialysis: 'KDOQI 2020: พลังงาน 25–35 kcal/กก./วัน (3.1.1); โปรตีน 1.0–1.2 ก./กก./วัน ในผู้ฟอกเลือดหรือล้างไตทางช่องท้อง (3.0.3, 3.0.4)',
       hepatic: 'ESPEN liver 2020 (practical): ตับแข็งร่วมกับขาดสารอาหาร 30–35 kcal/กก./วัน และโปรตีน 1.5 ก./กก./วัน (ข้อ 57); ไม่จำกัดโปรตีนในภาวะสมองจากโรคตับ (ข้อ 54); BCAA ทางปาก 0.25 ก./กก./วัน ถ้าทนโปรตีนไม่ได้ (ข้อ 59)',
       gi: 'แนวทางที่อ้างอิงไม่ได้ระบุเป้าตามน้ำหนัก ASPEN/SCCM 2016 (E4b): พิจารณาสูตรเปปไทด์เมื่อท้องเสียต่อเนื่องร่วมกับสงสัยการดูดซึมผิดปกติ หรือไม่ตอบสนองต่อใยอาหาร',
@@ -2255,7 +2250,6 @@ const translations = {
     proteinGap: 'ยังขาดโปรตีนอีก',
     proteinSurplus: 'โปรตีนครบตามเป้าหมายแล้ว',
     addProteinSuppRec: 'คำแนะนำ: เสริมด้วยโปรตีนโมดูลาร์ (เวย์ผงบริสุทธิ์)',
-    feedingScheduleTitle: 'แนวทางการจัดตารางให้อาหาร',
 
     // Nitrogen Balance Calculator
     nbTitle: 'เครื่องคำนวณดุลไนโตรเจนทางคลินิก (Nitrogen Balance)',
@@ -2271,7 +2265,6 @@ const translations = {
     nbInsensibleNote: '4 กรัมนี้แทนไนโตรเจนในปัสสาวะที่ไม่ใช่ยูเรีย อุจจาระ และผิวหนัง ตามสมการดั้งเดิม (Blackburn 1977)',
     nbExtraLosses: 'การสูญเสียไนโตรเจนอื่นที่วัดได้ (ไม่บังคับ)',
     nbExtraNote: 'กรอกเฉพาะค่าที่วัดหรือประเมินเอง (เช่น ไนโตรเจนจากรูรั่ว สายระบาย หรือน้ำยาล้างไต) แอปไม่เพิ่มค่าใดให้อัตโนมัติ',
-    nbCalcButton: 'คำนวณดุลไนโตรเจน',
     nbResultTitle: 'ผลการประเมินดุลไนโตรเจน',
     nbIn: 'ไนโตรเจนที่ได้รับเข้าสู่ร่างกาย (Nin)',
     nbOut: 'ไนโตรเจนที่ขับออกจากร่างกาย (Nout)',
@@ -2304,14 +2297,11 @@ const translations = {
     compFiber: 'ใยอาหาร',
     compOsmolality: 'ออสโมลาริตี (mOsm/kg)',
     compElectrolytes: 'เกลือแร่ (โซเดียม / โพแทสเซียม / ฟอสฟอรัส)',
-    compVitamins: 'วิตามิน (วิตามิน เอ / วิตามิน ซี)',
 
     // Toast
     toastAddedCompare: 'เพิ่มลงในตารางเปรียบเทียบแล้ว',
     toastRemovedCompare: 'นำออกจากตารางเปรียบเทียบแล้ว',
     toastMaxCompare: 'เปรียบเทียบได้สูงสุด 3 สูตรพร้อมกัน',
-    toastCopied: 'คัดลอกลงคลิปบอร์ดแล้ว',
-    printSheet: 'พิมพ์ใบสรุปโภชนาการ',
 
     // Changelog & Legend UI
     changelogTitle: 'ประวัติการอัปเดต',
@@ -2327,7 +2317,6 @@ const translations = {
     countShowing: 'แสดง',
     countOf: 'จาก',
     countFormulas: 'รายการ',
-    searchClose: 'ปิดการค้นหา',
     noFormulasFound: 'ไม่พบสูตรอาหารที่ตรงกับเงื่อนไขการค้นหา',
     clearFiltersToSeeAll: 'ล้างคำค้นหาหรือตัวกรองเพื่อดูสูตรทั้งหมด 48 รายการ',
     legendCat: 'หมวดหมู่อาหารทางการแพทย์ทางคลินิก',
@@ -2350,7 +2339,8 @@ const translations = {
       espen_surgery: 'ผ่าตัดใหญ่: ไม่มีเป้าตามน้ำหนัก; สูตรเสริมภูมิคุ้มกันในผู้ป่วยขาดสารอาหารที่ผ่าตัดมะเร็งใหญ่',
       espen_liver: 'ตับแข็ง: 30–35 kcal/กก. และโปรตีน 1.5 ก./กก. เมื่อขาดสารอาหาร; ไม่จำกัดโปรตีนในภาวะสมองจากโรคตับ; BCAA 0.25 ก./กก. ถ้าทนโปรตีนไม่ได้',
       aspen_crit: 'คำแนะนำเรื่องท้องเสียและ GRV; สูตรเปปไทด์เมื่อท้องเสียต่อเนื่อง; กลไกของใยอาหารละลายน้ำ; ดุลไนโตรเจนมีประโยชน์จำกัดใน ICU',
-      kdoqi: 'ค่าตั้งต้นโรคไต: พลังงาน 25–35 kcal/กก.; โปรตีน 0.55–0.60 ก./กก. เมื่อยังไม่ล้างไต (0.6–0.8 ถ้าเป็นเบาหวาน) และ 1.0–1.2 ก./กก. เมื่อล้างไต',
+      nst_ckd: 'แนวทางไทยสำหรับโรคไตที่ยังไม่ล้างไต: พลังงาน 25–35 kcal/กก.; โปรตีน 0.6 ก./กก. (0.6–0.8 ถ้าเป็นเบาหวาน; น้อยกว่า 0.4 ร่วมกับ keto acid analogs)',
+      kdoqi: 'โรคไตที่ล้างไต (พลังงาน 25–35 kcal/กก.; โปรตีน 1.0–1.2 ก./กก.) และเป็นแหล่งที่สองสำหรับโรคไตที่ยังไม่ล้างไต',
       ada: 'เบาหวาน: ไม่มีสัดส่วนสารอาหารที่เหมาะสมที่สุด; โปรตีนเท่ากับคนทั่วไป (โดยทั่วไป 0.8–1.5 ก./กก.)',
       blackburn: 'สมการดุลไนโตรเจน: โปรตีน ÷ 6.25 − (ยูเรียไนโตรเจนในปัสสาวะ 24 ชม. + 4 ก.)'
     },
@@ -2392,7 +2382,7 @@ const CONDITION_TARGETS = {
   icu: { kcal: [20, 25], prot: [1.3] },
   surgery: { kcal: null, prot: null },
   cancer: { kcal: [25, 30], prot: [1.0, 1.5] },
-  ckd_pre: { kcal: [25, 35], prot: [0.55, 0.6] },
+  ckd_pre: { kcal: [25, 35], prot: [0.6] },
   dialysis: { kcal: [25, 35], prot: [1.0, 1.2] },
   hepatic: { kcal: [30, 35], prot: [1.5] },
   gi: { kcal: null, prot: null },
@@ -2474,6 +2464,7 @@ const TH_HOLDER = {
   mega: 'บริษัท เมก้า ไลฟ์ไซแอ็นซ์ จำกัด (มหาชน)',
   supportpack: 'บริษัท ซัพพอร์ท แพค จำกัด',
   fclab: 'บริษัท เอฟซี ลาบอราทอรี่ จำกัด',
+  kovic: 'บริษัท โควิก เคทท์ อินเตอร์เนชั่นแนล (ประเทศไทย) จำกัด',
 };
 
 const FORMULA_REG_DATA = {
@@ -2517,6 +2508,8 @@ const FORMULA_REG_DATA = {
   'glucerna-plus': { th: ['current', '10-3-14623-5-0018', '1031462350018', 'abbott'] },
   'once-pro': { th: ['current', '74-1-21431-5-0007', '7412143150007', 'otsuka'] },
   'gen-dm-mf': { th: ['current', '74-1-21431-5-0016', '7412143150016', 'otsuka'] },
+  'nutren-balance': { th: ['current', '10-3-10937-1-0212', '1031093710212', 'nestle'] },
+  'ma-pro': { th: ['current', '10-1-04741-1-0792', '1010474110792', 'kovic'] },
   'boost-care': { th: ['current', '10-3-10937-5-0120', '1031093750120', 'nestle'] },
   'fresubin-dm-drink': { th: ['current', '10-3-17146-5-0001', '1031714650001', 'fk'] },
   'once-renal': { th: ['current', '74-1-21431-5-0005', '7412143150005', 'otsuka'] },
@@ -3216,7 +3209,7 @@ const NitrogenBalanceModal = ({ t, onClose }) => {
           </div>
         </div>
 
-        {/* Right Column: Visual Result & Anabolic Prescription */}
+        {/* Right Column: Result */}
         <div className="md:col-span-6 flex flex-col gap-4">
           <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-4">
             <h4 className="font-extrabold text-sm text-slate-800 uppercase tracking-wider">{t.nbResultTitle}</h4>
@@ -4398,6 +4391,10 @@ const REFERENCES = [
     key: 'aspen_crit',
     cite: 'McClave SA, Taylor BE, Martindale RG, et al. Guidelines for the Provision and Assessment of Nutrition Support Therapy in the Adult Critically Ill Patient: Society of Critical Care Medicine (SCCM) and American Society for Parenteral and Enteral Nutrition (A.S.P.E.N.). JPEN J Parenter Enteral Nutr. 2016;40(2):159-211.',
     url: 'https://doi.org/10.1177/0148607115621863'
+  },
+  {
+    key: 'nst_ckd',
+    cite: 'สมาคมโรคไตแห่งประเทศไทย (The Nephrology Society of Thailand). ข้อแนะนำเวชปฏิบัติการดูแลผู้ป่วยโรคไตเรื้อรังก่อนการบำบัดทดแทนไต พ.ศ. 2565 (ฉบับปรับปรุงเพิ่มเติม) / Clinical Practice Recommendation for the Evaluation and Management of Chronic Kidney Disease in Adults 2022 (Revised edition). Section 10, pp. 52–54.'
   },
   {
     key: 'kdoqi',

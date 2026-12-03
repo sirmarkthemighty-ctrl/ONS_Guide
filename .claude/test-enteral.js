@@ -183,7 +183,7 @@ async function main() {
 
     // Verification: Card Country Chips & Licence Holder Display
     const cardHoldersCount = await evalJs('document.querySelectorAll("[data-holder-line=\'th\']").length');
-    if (cardHoldersCount !== 44) throw new Error(`Expected 44 formulas with a current Thai record by default, found ${cardHoldersCount}`);
+    if (cardHoldersCount !== 46) throw new Error(`Expected 46 formulas with a current Thai record by default, found ${cardHoldersCount}`);
     console.log(`✓ Formula cards render Country Chips and Licence Holder lines (${cardHoldersCount} cards with TH holder)`);
 
     // Verification: Country Filtering (Select UK only)
@@ -326,7 +326,7 @@ async function main() {
     if (!refsListOpen) throw new Error('References list failed to expand on click!');
     
     const refsCount = await evalJs('document.querySelectorAll("#refs-list li").length');
-    if (refsCount !== 13) throw new Error(`Expected 13 references, found ${refsCount}`);
+    if (refsCount !== 14) throw new Error(`Expected 14 references, found ${refsCount}`);
     console.log(`✓ References section expanded: rendered all ${refsCount} clinical references with citations and "Used for" descriptions`);
 
     // Re-collapse references
@@ -406,9 +406,9 @@ async function main() {
       const surg = document.querySelector('[data-cond-source]')?.textContent || '';
       return { src, prot, surg };
     })()`);
-    if (!/KDOQI 2020/.test(cal.src) || cal.prot !== '0.55 g/kg/d') throw new Error('CKD preset not sourced / wrong value: ' + JSON.stringify(cal));
+    if (!/Nephrology Society of Thailand|สมาคมโรคไตแห่งประเทศไทย/.test(cal.src) || cal.prot !== '0.6 g/kg/d') throw new Error('CKD preset not sourced / wrong value: ' + JSON.stringify(cal));
     if (!/ESPEN surgery 2021/.test(cal.surg)) throw new Error('Surgery preset source missing');
-    console.log('✓ Calorie guide presets show their source (CKD non-dialysis 0.55 g/kg per KDOQI 2020)');
+    console.log('✓ Calorie guide presets show their source (CKD non-dialysis 0.6 g/kg per the Thai guideline)');
     await escape();
 
     // Nitrogen balance: no unsourced bands or fixed add-ons

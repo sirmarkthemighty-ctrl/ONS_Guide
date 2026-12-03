@@ -17,12 +17,13 @@ It is decision support for healthcare professionals, not a substitute for produc
   values the table does not give show "NA", and values worked out from the table are marked "calc.".
 - Registration in Thailand (Thai FDA food or drug register) and the UK (NHS dm+d), linked to each product's own record.
   The US, EU and Japan show "Unknown" because no public register lists these foods.
-- Calorie & protein guide with presets from named guidelines (NICE CG32, ESPEN geriatrics, ICU, cancer, surgery and liver guidelines,
-  KDOQI 2020, ADA 2026), each shown with its source; ideal and adjusted body weight as proposed by ESPEN ICU 2023; matching formulas
+- Calorie & protein guide with presets from named guidelines (Nephrology Society of Thailand 2022 for CKD before dialysis, NICE CG32,
+  ESPEN geriatrics, ICU, cancer, surgery and liver guidelines, KDOQI 2020, ADA 2026), each shown with its source; ideal and adjusted body weight as proposed by ESPEN ICU 2023; matching formulas
   with scoop or bottle counts.
 - Nitrogen balance calculator, protein supplement doser, and a tolerance guide (diarrhea and gastric residual volume from
   ASPEN/SCCM 2016, refeeding from NICE CG32).
-- Side-by-side comparison of up to 3 formulas, filters, light and dark themes.
+- Grid, list and table views; side-by-side comparison of up to 3 formulas; Export PNG of the selected products; filters;
+  light and dark themes.
 
 Tap the version badge next to the title for the changelog.
 
